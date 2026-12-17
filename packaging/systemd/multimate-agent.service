@@ -1,0 +1,29 @@
+[Unit]
+Description=M-Ultimate agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/multimate-agent --state-dir /var/lib/multimate-agent run
+Restart=on-failure
+RestartSec=10
+# The agent reads /proc, /sys and /etc only; it runs no shell.
+DynamicUser=yes
+StateDirectory=multimate-agent
+StateDirectoryMode=0700
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

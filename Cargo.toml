@@ -1,0 +1,31 @@
+[package]
+name = "multimate-agent"
+description = "M-Ultimate Eye of God agent for Linux hosts"
+license = "Apache-2.0"
+version = "0.1.0-dev"
+edition = "2021"
+repository = "https://github.com/M-ultimate/multimate-agent"
+
+[[bin]]
+name = "multimate-agent"
+path = "src/main.rs"
+
+[dependencies]
+# Pin tags at each release (see multimate-release compatibility matrix).
+multimate-proto = { git = "https://github.com/M-ultimate/multimate-contracts", branch = "main" }
+multimate-pki = { git = "https://github.com/M-ultimate/multimate-core", branch = "main" }
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "time", "fs"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+prost-types = "0.14"
+tonic = { version = "0.14", default-features = false, features = ["transport", "codegen", "tls-ring", "channel"] }
+clap = { version = "4", features = ["derive", "env"] }
+tokio-stream = "0.1"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
